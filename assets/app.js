@@ -50,7 +50,7 @@
       heroNote: "ההרשמה היא רק בקריצה: בלי חשבון, בלי סיסמה ובלי תשלום. שלוש שאלות קצרות, ומסלול אישי שנשמר בדפדפן שלכם בלבד.",
       examIntro: "שלוש שאלות קצרות, בלי ציון ובלי חשבון. התשובות רק קובעות איזה מסלול תקבלו, ואפשר לשנות אותן בכל רגע.",
       howTitle: "תקנון הלימודים",
-      how: [["עונים על שלוש שאלות", "רמה, נושא, וכמה זמן יש לכם בשבוע."], ["לומדים ביחידות קצרות", "בכל פעם יחידה אחת, בגודל שמתאים לזמן שלכם."], ["מתרגלים על הקורס שלכם", "בכל צעד משימה קטנה של 5 דקות."]],
+      how: [["עונים על שלוש שאלות", "רמה, נושא, וכמה זמן יש לכם בשבוע."], ["לומדים ביחידות קצרות", "בכל פעם יחידה אחת, בגודל שמתאים לזמן שלכם."], ["מתרגלים על הקורס שלכם", "בכל יחידה מוצג זמן לקריאה, לתרגול ולבדיקה עצמית. במסלול תכנון למתחילים בקצב חצי שעה מתחילים במעבדה של 15 דקות."]],
       qCount: (i, n) => `שאלה ${i} מתוך ${n}`, back: "חזרה", exam: "בחינת קבלה",
       q: ["מה רמת הניסיון שלך עם בינה מלאכותית?", "מה הכי חשוב לך ללמוד?", "כמה זמן יש לך ללמידה בשבוע?"],
       multiHint: "אפשר לבחור נושא אחד או כמה. המסלול יחבר ביניהם בלי לחזור על אותו חומר פעמיים.",
@@ -85,7 +85,7 @@
       loadingDeck: "טוען מצגת…", play: "הפעלת הסרטון",
       hasHighlights: "יש קטעים מומלצים",
       chaptersTitle: "מה לראות", chaptersIntro: "אין צורך לראות הכל. אפשר לקפוץ ישר לקטעים האלה:",
-      taskTitle: "נסו בעצמכם · 5 דקות",
+      taskTitle: "נסו בעצמכם",
       taskFallback: { video: "רשמו דבר אחד מהסרטון שתנסו השבוע.", deck: "רשמו רעיון אחד מהמצגת שתיישמו בקורס שלכם.", lesson: "רשמו דבר אחד מהסדנה שתנסו בשיעור הקרוב." },
       deeper: "להעמקה", shortVideos: "סרטונים קצרים", moreDecks: "מצגות נוספות", moreHere: "רוצים עוד?",
       prev: "הקודם", next: "הבא", markWatched: "סימנתי שסיימתי", watched: "✓ סיימתי",
@@ -318,8 +318,154 @@
     stages.push(st("bonus", all("bonus"), true));
     return stages.map((s) => ({ ...s, items: s.refs.map(resolveRef).filter(Boolean) }));
   }
+  // Hebrew route only. A block is a complete, timed exercise, independent of the full workshop.
+  const biasRef = "g:2fp45rdb7w4o4a9";
+  const mini = ["פתיחת שיעור • מעבדה קצרה", [
+    "בכיתה ו׳ בדויה לומדים להבחין בין עובדה לדעה. הכנו מראש שתי הצעות בסגנון של כלי בינה מלאכותית. אין צורך בחשבון.",
+    "א. ״מה ההבדל בין עובדה לדעה?״",
+    "ב. ״הספר כולל 80 עמודים והוא נפלא. איזה חלק אפשר לבדוק ואיך?״",
+    "בחרו הצעה אחת, נסחו אותה מחדש כשאלה לתלמידים ונמקו את השינוי בשורה אחת.",
+    "לבחירה בלבד: בקשו שתי הצעות נוספות בכלי מאושר, בלי להזין פרטים אישיים."
+  ], "פתיחה בניסוח שלי ושאלה לתלמידים", "השאלה מבקשת מהתלמידים להבחין ולנמק"];
+  const activities = {
+    w1: [
+      ["תכנון והתאמה", "המשיכו מהפתיחה. נסחו מטרה נצפית, תכננו מיון של ארבע אמירות בזוגות וכתבו כרטיס יציאה. ציינו מה בתשובה יעיד על השגת המטרה.", "מטרה, פעילות, כרטיס יציאה ומדד הצלחה", "הבדיקה מודדת את המטרה שניסחתי"],
+      ["בדיקת המערך והעברה", "בכיתה חדשה נותרו שמונה דקות ולמחצית מהכיתה קשה לקרוא. נסו את המערך בעל פה, אתרו שלב שאינו מתאים ושנו את ההוראה ואת הבדיקה.", "הוראה מתוקנת ובדיקת הבנה בעל פה", "בדקתי שהפעילות אפשרית בזמן הנתון"]
+    ],
+    [biasRef]: [
+      ["זיהוי ובדיקת הטיה", "כלי המליץ על קורס העשרה רק לדוברי עברית בבית. החליפו את שפת הבית בשני פרופילים בדויים בעלי אותן יכולות. איזו החלטה הייתה משתנה ללא הצדקה?", "שני פרופילים, ההבדל והראיה להטיה", "שיניתי רק מאפיין אחד"],
+      ["החלטה ותיקון", "כלי ממליץ לדחות מועמדת כי אין לה מחשב בבית. החליטו מה לדחות בהמלצה, כתבו תשובה חלופית ונסו אותה גם למועמד עם מחשב.", "החלטה מתוקנת ומבחן הוגנות", "הקריטריון רלוונטי ללמידה בשני המצבים"]
+    ],
+    w8: [
+      ["השוואת זמנים", "השתמשו בחבילת המקורות שלמעלה. בצעו את שתי המדידות ובדקו כל פרט מול המקור.", "שני זמנים, תיקונים והודעה מתוקנת", "כללתי בדיקה ותיקון בזמן"],
+      ["חוזה עבודה והקראה", "חזרו לתוצאות. חלקו את העבודה בין אדם לכלי, דחו חלופה ונמקו מה לא תאצילו. קראו בקול, סמנו הפסקות ותקנו את התסריט.", "חוזה עבודה ותסריט מתוקן לקהל שבחרתי", "ציינתי מי אחראי לאישור ומה אסור למסור"]
+    ]
+  };
+  const briefs = {
+    w2:"כרזה נגישה למפגש מדעי", w3:"פעילות זוגית להשוואת שני הסברים", w4:"מחוון למשוב על טיעון", w5:"הוראות לעוזר משוב",
+    w6:"תקציר בדוק של שתי טענות", w7:"אפיון כלי כיתתי ותרשים מסך", w9:"תסריט חזותי להסבר מושג",
+    b4:"גרסה ראשונה של כלי כיתתי"
+  };
+  function blockOf(source, index, spec, mins) {
+    const ref = "lab-" + source.ref.replace(":", "-") + "-" + index;
+    return {ref, source, spec, title:spec[0], href:"#"+ref, kind:"תרגול ממוקד", mins, watch:mins===15?3:5, doing:mins-(mins===15?3:5)};
+  }
+  function splitStep(s) {
+    if (s.optional || s.mins <= 30) return [s];
+    const target = briefs[s.ref] || s.title;
+    const pair = activities[s.ref] || [
+      [s.title+" • טיוטה", "בחרו כיתה בדויה ומטרה אחת. הגדירו שני מדדי הצלחה עבור "+target+". צרו גרסה קצרה על נייר או בכלי מאושר, וסמנו היכן היא עונה על כל מדד.", target+" — טיוטה ושני מדדים", "קישרתי כל מדד לחלק בטיוטה"],
+      [s.title+" • בדיקה ותיקון", "בדקו את הטיוטה על לומד בדוי שזקוק להוראות פשוטות וללא תמונות. נסו לבצע את המשימה, תעדו נקודת כשל ושכתבו את החלק שנכשל. השוו לשני המדדים.", target+" — לפני ואחרי ותוצאת הבדיקה", "בדקתי את התיקון מול שני המדדים"]
+    ];
+    return pair.map((spec,i)=>blockOf(s,i+1,spec,i ? Math.floor(s.mins/2) : Math.ceil(s.mins/2)));
+  }
+  function checkpoints() {
+    const req = requiredSteps();
+    const core = req.filter(s=>s.stage==="core");
+    const chosen = [...new Set([...core,...req])];
+    if (!chosen.length) return [];
+    const first = chosen[0], second = chosen[1] || first;
+    const third = chosen.find(s=>s.source?.ref==="w1" && s.ref.endsWith("-2")) || chosen[2] || second;
+    return [first,second,third].map((s,i)=>({...s, slot:i+1, transfer:i===2}));
+  }
+  const scopeKey = () => [journey.level,...[...journey.goals].sort()].join("/");
+  const workKey = s => scopeKey()+"/"+s.ref+"/"+(s.slot||0);
+  const work = s => journey.academyWork?.[workKey(s)] || {};
+  function progressLabel(ref) {
+    const saved = [...checkpoints().filter(s=>s.ref===ref),{ref}].some(s=>work(s).artifact?.trim());
+    return (isDone(ref)?"נסקר / דולג":"טרם נסקר") + (saved?" · תוצר נשמר":"");
+  }
+  function declarationBox() {
+    if(lang!=="he" || !hasPath() || !window.Diploma) return "";
+    const declared = diplomaReadiness().eligible;
+    return `<aside class="notice" data-declaration><strong>תעודת למידה עצמית</strong>
+      <p>אפשר להתחיל בכל שיעור ולדלג לפי הצורך. התרגול ותיק העבודות לבחירתכם. התעודה מבוססת על הצהרה אישית בלבד, ללא בדיקה או אישור של מיומנות.</p>
+      <label><input type="checkbox" data-declare ${declared?"checked":""}> אני מצהיר/ה שלמדתי באופן עצמאי את הנושאים שבחרתי במסלול זה.</label>
+      <p><button type="button" class="btn" data-diploma ${declared?"":"disabled"}>הצגת התעודה שלי</button></p></aside>`;
+  }
+  app.addEventListener("change",e=>{
+    if(!e.target.matches("[data-declare]")) return;
+    (journey.selfDeclarations ||= {})[scopeKey()] = e.target.checked;
+    saveJourney();
+    e.target.closest("[data-declaration]").querySelector("[data-diploma]").disabled=!e.target.checked;
+  });
+  function fields(s) {
+    const w = work(s);
+    const task = s.spec?.[2] || (s.ref==="w8"?"חוזה עבודה, זמנים, תיקוני מקור ותסריט":briefs[s.ref] || PR[s.ref]?.output || "דוגמה יישומית מתוך "+s.title);
+    const criterion = s.spec?.[3] || "בדקתי את התוצר מול מטרת המשימה ותיעדתי תיקון";
+    return `<fieldset class="academy-work" data-work="${esc(workKey(s))}">
+      <legend>${s.slot?"תרגול לבחירה "+s.slot+" · הערכה עצמית":"יומן תרגול לבחירה"}</legend>
+      ${s.transfer?`<p><b>מקרה חדש ללא פתרון לדוגמה</b> · בכיתה דו־לשונית יש מכשיר אחד בלבד. התאימו את התוצר לנושא המסלול (${esc(goalLabels())}), נסו אותו בתנאים אלו ותעדו מה השתנה.</p>`:""}
+      <label>${esc(task)}<textarea rows="3" data-field="artifact">${esc(w.artifact||"")}</textarea></label>
+      <label>בשורה אחת, מדוע בחרתי בדרך הזו?<textarea rows="2" data-field="reason">${esc(w.reason||"")}</textarea></label>
+      <label><input type="checkbox" data-field="checked" ${w.checked?"checked":""}> ${esc(criterion)}${s.transfer?" וניסיתי את ההתאמה במקרה החדש":""}</label>
+      <p role="status">${progressLabel(s.ref)}</p></fieldset>`;
+  }
+  app.addEventListener("input",e=>{
+    const box=e.target.closest("[data-work]");
+    if (!box || !e.target.dataset.field) return;
+    const saved = journey.academyWork ||= {};
+    const record = saved[box.dataset.work] ||= {};
+    record[e.target.dataset.field]=e.target.type==="checkbox"?e.target.checked:e.target.value;
+    const ref=box.dataset.work.split("/").at(-2);
+    box.querySelector("[role=status]").textContent=saveJourney()?progressLabel(ref):"השמירה נכשלה";
+  });
+  function footerWork(ref) {
+    if(lang!=="he") return "";
+    const slots=checkpoints().filter(s=>s.ref===ref);
+    return slots.length?slots.map(fields).join(""):`<p>${progressLabel(ref)}</p>`;
+  }
+  function blockPage(s) {
+    const info=stepInfo(s.ref);
+    const safety=s.source.ref==="w8"?privacyLab():"";
+    const prompt = Array.isArray(s.spec[1])
+      ? `<div class="academy-lab-prompt">${s.spec[1].map(line => `<p>${esc(line)}</p>`).join("")}</div>`
+      : `<p>${esc(s.spec[1])}</p>`;
+    return `${crumbs([["#start",t().nav.start]])}<article class="lesson guided">
+      <h1>${esc(s.title)}</h1>${safety}
+      <p>שבוע ${info.unit.n} · כ־${s.mins} דקות בסך הכול. לקריאה כ־${s.watch} דקות, ולתרגול לבחירה כ־${s.doing-3} דקות עבודה ועוד 3 לבדיקה עצמית.</p>
+      ${prompt}
+      ${checkpoints().some(c=>c.ref===s.ref)?footerWork(s.ref):fields(s)}
+      <div class="finish"><button class="btn" data-complete="${s.ref}">עיינתי / דילגתי · המשך</button> <a href="#start">למסלול</a></div>
+      <p><a href="${s.source.href}">להעמקה בלבד · ${esc(s.source.title)} (${s.source.mins} דקות בנפרד)</a></p></article>`;
+  }
+  const w8Links = {
+    Gemini:"https://gemini.google.com/", NotebookLM:"https://notebooklm.google.com/",
+    "Google AI Studio":"https://aistudio.google.com/", Docs:"https://workspace.google.com/products/docs/",
+    Slides:"https://workspace.google.com/products/slides/", "עזרה בנושא Skills":"https://support.google.com/gemini/answer/17094296?hl=en"
+  };
+  const toolLink = name => `<a href="${w8Links[name]}" target="_blank" rel="noopener">${name}</a>`;
+  function privacyLab() {
+    return `<section class="notice" data-fiction><h2>פרטיות תחילה · תרגיל ללא חשבון</h2>
+      <p>עובדים רק עם החומר הבדוי כאן. אין להזין מידע אישי, להעלות קובץ או לחבר שירות. החליטו מראש איזה מידע יישאר מחוץ לכלי.</p>
+      <p><b>מקורות בדויים</b> · לוח המפגש: יום שני ב־10:00. מודעת חדרים: חדר 4. רשימת ציוד: מחברת בלבד.</p>
+      <p>מדדו זמן לכתיבת הודעה ידנית משלושת המקורות. הפעילו שעון מחדש ובדקו את הפלט הבא, כולל זמן התיקון והאישור.</p>
+      <details><summary>חשיפת טיוטות מדומות אחרי המדידה הידנית</summary><p>א. ניפגש בשלישי בעשר בחדר 4 עם מחברת. ב. ביום שני בעשר בחדר 7, הביאו מחשבון. השוו כל פרט למקור ותקנו.</p></details>
+      <p>שמרו את שני הזמנים, ההודעה המתוקנת, מה לא תאצילו ומדוע. בהדמיה מדדתם עריכת טיוטה מוכנה, ללא זמן הפקה.</p>
+      <p>רשות בלבד: אפשר להדביק את שלושת המשפטים הבדויים ב־${toolLink("Gemini")} ולמדוד גם את ההפקה. Skills פועלים גם כש־Keep Activity כבוי. Connected Apps דורשים הפעלה ואישור מוסדי. ${toolLink("עזרה בנושא Skills")}</p></section>`;
+  }
+  function safePractice(p) {
+    return {...p,watch:null, goal:"השוו כתיבה עצמאית לעריכת טיוטה בדויה, ללא חשבון.",
+      why:"מדדו גם בדיקה ותיקון. מהירות לבדה אינה מדד לאיכות.",
+      steps:["בצעו את שתי המדידות בראש הדף וסמנו ליד כל פרט את המקור והתיקון הנדרש.",
+        "כתבו חוזה עבודה: מה הכלי מציע, מה תבדקו, מה לא תמסרו ומה לא תאצילו ולמה. נמקו גם חלופה שדחיתם.",p.steps.at(-1)],
+      templates:["על סמך שלושת המקורות הבדויים בלבד, נסחו הודעה קצרה. סמנו פרט חסר במקום לנחש."],
+      checks:["מדדתי שני זמנים כולל תיקון","אימתתי שלושה פרטים מול המקורות הבדויים",...p.checks.slice(2)],
+      output:"שני זמנים וסוג ההשוואה, הודעה מתוקנת ומקורותיה, חוזה מנומק ותסריט קריאה מסומן או הקלטה בדויה"};
+  }
+  function advancedLinks() {
+    return `<p>מחקר ו־Canvas ב־${toolLink("Gemini")} · מקורות ב־${toolLink("NotebookLM")} · ייצוא ל־${toolLink("Docs")} או ${toolLink("Slides")}</p>
+      <p>העמקה בלבד ובאישור מוסדי בלבד: אפשר לבדוק חיבור לשירות עם סביבת הדגמה בדויה. אין צורך בחיבור כדי להשלים את התרגיל.</p>`;
+  }
+
+
   function pathSteps() {
-    return pathStages().flatMap((s) => s.items.map((it) => ({ ...it, stage: s.key, optional: s.optional })));
+    const base = pathStages().flatMap((s) => s.items.map((it) => ({ ...it, stage: s.key, optional: s.optional })));
+    if (lang !== "he" || journey.pace !== 30) return base;
+    const blocks = base.flatMap(splitStep);
+    if (journey.level === "beginner" && journey.goals.includes("plan"))
+      blocks.unshift(blockOf(resolveRef("w1"),0,mini,15));
+    return blocks;
   }
   function pathUnits() {
     const cap = Math.max(30, journey.pace || 60);
@@ -432,6 +578,7 @@
     return words.length >= minimum && counts.size >= 4 && Math.max(0,...counts.values()) <= words.length/2;
   };
   const diplomaReadiness = () => {
+    if (lang==="he") return {eligible:hasPath() && journey.selfDeclarations?.[scopeKey()]===true,count:0,skillCount:0};
     const units = Object.values(PR).filter(p => isMeaningful(journey.practice?.[p.id]?.note));
     return {eligible:units.length >= 3,count:units.length,skillCount:new Set(units.map(p=>p.skill || p.id)).size};
   };
@@ -502,7 +649,7 @@
       .filter(([, v]) => v?.trim()).map(([k, v]) => `${k}:\n${v}`).join("\n\n");
   };
   function practiceCard(ref) {
-    const p = PR[ref];
+    const p = ref==="w8" && lang==="he" ? safePractice(PR[ref]) : PR[ref];
     const x = t().pr;
     const st = journey.practice?.[p.id] || { checks: [], note: "", quiz: {} };
     return `<section class="practice" id="practice" data-pid="${p.id}">
@@ -521,6 +668,7 @@
       })()}
       ${p.briefRecommendation ? `<aside class="notice"><p>${esc(p.briefRecommendation)}</p><a class="linkbtn" href="#b3">${tr("לסדנת האפיון")}</a></aside>` : ""}
       ${p.skillAccess ? `<section class="skill-access" dir="${t().dir}" lang="${lang}"><h3>${tr("סקילים: איפה זה ומה עושים אם אין?")}</h3><p>${tr("אפשר להשלים את התרגול גם בלי תכונת סקילים בחשבון.")}</p><details><summary>${tr("איתור התכונה, זמינות בחשבון וחלופה ידנית")}</summary>${p.skillAccess.map(([title,text])=>`<h4>${esc(title)}</h4><p>${esc(text)}</p>`).join("")}<p><a href="https://support.google.com/gemini/answer/17094296?hl=iw" target="_blank" rel="noopener">${tr("הנחיות Google ליצירת סקילים")}</a></p><p><a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills?hl=en" target="_blank" rel="noopener">${tr("לוח המעבר הרשמי לחשבונות חינוך")}</a></p></details></section>` : ""}
+      ${ref==="w8" && lang==="he" ? `<p>הקראה ללא חשבון או יצירת קול ב־${toolLink("Google AI Studio")} לפי בחירה.</p>` : ""}
       <div class="practice__block" data-practice-steps><h3>${x.steps}</h3><ol>${L(p, "steps").map((s) => `<li>${esc(s)}</li>`).join("")}</ol></div>
       ${p.creative && (!p.creative.language || p.creative.language === lang) ? `<details class="practice__creative"><summary>${tr("העמקה יצירתית, לא חובה: ")}${esc(p.creative.title)}</summary><p>${esc(p.creative.task)}</p>${p.creative.steps?.length ? `<ol>${p.creative.steps.map(step => `<li>${esc(step)}</li>`).join("")}</ol>` : ""}<p><strong>${tr("מה לשמור:")}</strong> ${esc(p.creative.output)}</p></details>` : ""}
       ${p.explainer ? `<section class="practice__block" dir="${t().dir}" lang="${lang}"><h3>${tr("איך בנוי סקיל")}</h3>${p.explainer.map(([title,text]) => `<h4>${esc(title)}</h4><p>${esc(text)}</p>`).join("")}<p><a href="https://developers.openai.com/plugins/concepts/skills" target="_blank" rel="noopener">${tr("מקור: התיעוד הרשמי על סקילים")}</a></p></section>` : ""}
@@ -552,7 +700,7 @@
       <div class="practice__block"><h3>${x.check}</h3><ul class="checks">${L(p, "checks")
         .map((c, ci) => `<li><label><input type="checkbox" data-pcheck="${ci}" ${st.checks?.[ci] ? "checked" : ""}> <span>${esc(c)}</span></label></li>`)
         .join("")}</ul></div>
-      ${p.advanced ? `<details class="practice__adv"${journey.level === "advanced" ? " open" : ""}><summary>${x.advanced}</summary><p>${esc(L(p, "advanced"))}</p>${p.agentic ? `<details class="practice__agentic"><summary>${lang === "en" ? "Optional deepening" : "העמקה, לא חובה"}</summary><p><strong>${x.agentic}:</strong> ${esc(L(p, "agentic"))}</p></details>` : ""}</details>` : ""}
+      ${p.advanced ? `<details class="practice__adv"${journey.level === "advanced" ? " open" : ""}><summary>${x.advanced}</summary><p>${esc(L(p, "advanced"))}</p>${ref==="w8" && lang==="he"?advancedLinks():""}${p.agentic ? `<details class="practice__agentic"><summary>${lang === "en" ? "Optional deepening" : "העמקה, לא חובה"}</summary><p><strong>${x.agentic}:</strong> ${esc(L(p, "agentic"))}</p></details>` : ""}</details>` : ""}
       ${p.selfCheck ? `<details class="practice__block" data-self-check><summary>${bi("בדיקה עצמית (שלוש שאלות)", "Self-check (three questions)")}</summary><ol>${p.selfCheck.map(question=>`<li>${esc(question)}</li>`).join("")}</ol><p>${bi("השיבו בהערת התוצר למטה, לפי מה שעשיתם ובדקתם בפועל.", "Answer in your output note below, using what you actually did and checked.")}</p></details>` : ""}
       ${transferBlock(ref,p)}
       ${p.predict ? `<p data-return-prediction>${bi("חזרה לניבוי: מה חשבתם בהתחלה, ומה קרה בפועל? שורה אחת.", "Return to your prediction: what did you expect, and what actually happened? Write one line.")}</p>` : ""}
@@ -605,7 +753,8 @@
            })
            .join("")}</ol>`
       : `<p class="empty">${x.pfEmpty}</p>`;
-    return `${crumbs([])}<section class="section">${head("", x.pfTitle, x.pfIntro)}${body}</section>`;
+    return `${crumbs([])}<section class="section">${head("", x.pfTitle, x.pfIntro)}${declarationBox()}
+      ${lang==="he"?Object.entries(journey.academyWork||{}).map(([key,w])=>`<details class="notice"><summary>${esc(key)} · ${w.artifact?.trim()?"תוצר נשמר":"טיוטה"}</summary><p>${esc(w.artifact||"")}</p><p>${esc(w.reason||"")}</p>${w.checked?"בדיקה עצמית סומנה":""}</details>`).join(""):""}${body}</section>`;
   }
   const linkify = (s) => esc(s).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener">$1</a>').replace(/\n/g, "<br>");
   function portfolioText() {
@@ -639,18 +788,18 @@
         <header class="lesson__head">
           <span class="eyebrow">${info.step.optional ? `${t().unit(info.unit.n)} · ${t().optional}` : t().stepHead(t().unit(info.unit.n), info.index, info.total, info.step.mins)}</span>
           <h1>${esc(title)}</h1>
-          ${lessonGoals(lessons.find(w => w.id === ref))}
+          ${ref==="w8" && lang==="he"?privacyLab():lessonGoals(lessons.find(w => w.id === ref))}
           <p class="why">${esc(whyFor(info.step.stage))}</p>
         </header>
         ${predictBox(ref)}
         ${academyUnitOverview(ref)}
         ${segBox(info.step)}
-        ${media}
-        ${toolsBlock(ref)}
+        ${ref==="w8" && lang==="he"?`<details><summary>העמקה באישור מוסדי בלבד · הדגמות וחיבורים</summary>${media}${toolsBlock(ref)}</details>`:media+toolsBlock(ref)}
         ${taskBox(ref)}
         ${missingOutputNote(ref)}
+        ${footerWork(ref)}
         <div class="finish">
-          <button type="button" class="btn btn--big" data-complete="${esc(ref)}">${isLast ? t().finishLast : t().finishNext}</button>
+          <button type="button" class="btn btn--big" data-complete="${esc(ref)}">${lang==="he"?"עיינתי / דילגתי · המשך":isLast ? t().finishLast : t().finishNext}</button>
           <a href="#start" class="linkbtn">${t().notYet}</a>
         </div>
         ${nextLessonBlock(ref)}
@@ -704,7 +853,7 @@
     const nxt = nextStep();
     const curUnit = units.find((u) => !u.done);
     const per = Math.max(30, journey.pace);
-    const weeks = Math.max(1, Math.ceil(total / journey.pace));
+    const weeks = lang==="he" ? units.length : Math.max(1, Math.ceil(total / journey.pace));
     const lv = J.levels.find((x) => x.id === journey.level);
     return `
       ${crumbs([])}
@@ -715,19 +864,22 @@
           <p>${t().pathSummary(units.length, per, weeks)} <span class="meta">(${t().estimate})</span></p>
         </div>
         ${beforeTools()}
+        ${declarationBox()}
+        ${lang==="he" ? `<p>עיון ודילוג · ${doneN} מתוך ${req.length} · הזמן המשוער כולל תרגול ובדיקה עצמית לבחירה. זמן ההעמקה מופיע בנפרד.</p>` : ""}
         <div class="bar bar--big" role="progressbar" aria-valuemin="0" aria-valuemax="${req.length}" aria-valuenow="${doneN}"><span style="width:${(doneN / req.length) * 100}%"></span></div>
         ${nxt ? `<a class="btn btn--big" href="${nxt.href}">${doneN ? t().continueBtn : t().start}: ${esc(nxt.title)} ←</a>` : finishedBox()}
         <ol class="units">${units
           .map((u) => {
             const open = u === curUnit;
+            const extraMins = u.steps.filter(s => s.optional).reduce((total, step) => total + step.mins, 0);
             return `<li class="unit${u.done ? " is-done" : ""}${open ? " is-current" : ""}">
               <details ${open ? "open" : ""}>
-                <summary><span class="unit__n">${u.done ? "✓" : u.n}</span><span class="unit__title">${t().unit(u.n)}</span><span class="unit__meta">${u.done ? t().unitDone : t().mins(u.mins)}</span></summary>
+                <summary><span class="unit__n">${u.done ? "✓" : u.n}</span><span class="unit__title">${t().unit(u.n)}</span><span class="unit__meta">${lang==="he" ? `כ־${u.mins} דק׳ במסלול${extraMins ? ` · העמקה כ־${extraMins} דק׳` : ""}` : u.done ? t().unitDone : t().mins(u.mins)}</span></summary>
                 <ol class="unit__steps">${u.steps
                   .map(
                     (s) => `<li class="${isDone(s.ref) ? "is-done" : ""}">
                       <label class="check"><input type="checkbox" data-done="${esc(s.ref)}" ${isDone(s.ref) ? "checked" : ""}><span class="sr">${t().markWatched}</span></label>
-                      <a href="${s.href}"><span class="path__title">${esc(s.title)}</span><span class="path__kind">${s.part ? `${esc(t().part(s.part))} · ` : ""}${esc(s.kind)} · ${t().mins(s.mins)}${!s.part && s.watch && s.doing ? ` (${esc(t().timeSplit(t().mins(s.watch), t().mins(s.doing)))})` : ""}${s.highlights ? ` · ${t().hasHighlights}` : ""}${s.optional ? ` · ${t().optional}` : ""}${PR[s.ref] ? ` · <strong class="pr-mark">${t().pr.inPath}</strong>` : ""}</span></a>
+                      <a href="${s.href}"><span class="path__title">${esc(s.title)}</span>${lang==="he"?`<span class="path__kind">${progressLabel(s.ref)}</span>`:""}<span class="path__kind">${s.part ? `${esc(t().part(s.part))} · ` : ""}${esc(s.kind)} · ${t().mins(s.mins)}${!s.part && s.watch && s.doing ? ` (${esc(t().timeSplit(t().mins(s.watch), t().mins(s.doing)))})` : ""}${s.highlights ? ` · ${t().hasHighlights}` : ""}${s.optional ? ` · ${t().optional}` : ""}${PR[s.ref] ? ` · <strong class="pr-mark">${t().pr.inPath}</strong>` : ""}</span></a>
                     </li>`
                   )
                   .join("")}</ol>
@@ -741,8 +893,8 @@
 
   function finishedBox() {
     const readiness = diplomaReadiness();
-    return `<div class="finished"><h2>${t().allDoneTitle}</h2><p>${t().allDoneText}</p>
-      ${window.Diploma ? `<p><button type="button" class="btn btn--big" data-diploma ${readiness.eligible ? "" : "disabled"} aria-describedby="diploma-readiness">${tr("קבלת הדיפלומה")}</button></p><p id="diploma-readiness" data-diploma-readiness>${readiness.eligible ? bi("נשמרו תוצרים בשלוש יחידות לפחות. הבסיס הוא דיווח עצמי, ללא בדיקת מרצה.", "Outputs are saved in at least three units. This is self-reported, without lecturer assessment.") : diplomaLockedText(readiness.count)}</p>` : ""}
+    return `<div class="finished"><h2>${bi("כל הצעדים נסקרו או דולגו",t().allDoneTitle)}</h2><p>${bi("אפשר לחזור לכל שיעור בכל עת.",t().allDoneText)}</p>
+      ${lang!=="he" && window.Diploma ? `<p><button type="button" class="btn btn--big" data-diploma ${readiness.eligible ? "" : "disabled"} aria-describedby="diploma-readiness">${tr("קבלת הדיפלומה")}</button></p><p id="diploma-readiness" data-diploma-readiness>${readiness.eligible ? bi("נשמרו תוצרים בשלוש יחידות לפחות. הבסיס הוא דיווח עצמי, ללא בדיקת מרצה.", "Outputs are saved in at least three units. This is self-reported, without lecturer assessment.") : diplomaLockedText(readiness.count)}</p>` : ""}
       <div class="finished__goals"><span>${t().otherGoal}</span>${J.goals
         .filter((g) => !journey.goals.includes(g.id))
         .map((g) => `<button type="button" class="choice choice--small" data-switch-goal="${g.id}">${esc(L(g, "label"))}</button>`)
@@ -754,7 +906,7 @@
   function diplomaSample() {
     if (!window.Diploma) return "";
     return `<section class="section diploma-sample" id="diploma-sample">
-      <h2 class="small-h">${tr("למסיימים תוענק דיפלומה חגיגית")}</h2>
+      <h2 class="small-h">${bi("תעודת למידה עצמית על סמך הצהרה אישית",tr("למסיימים תוענק דיפלומה חגיגית"))}</h2>
       <div class="dp-picker" role="group" aria-label="${tr("רמת הדיפלומה")}">${J.levels.map((l) => `<button type="button" class="btn btn--ghost" data-dp-level="${l.id}" aria-pressed="${l.id === sampleLevel}">${esc(l.label)}</button>`).join("")}</div>
       <div data-dp-sample>${Diploma.html(sampleLevel, tr("דנה לוי, דוגמה"), [J.goals[0].short])}</div>
       <p class="dp-note">${tr("דוגמה להמחשה. זו דיפלומה פנימית של האתר, לא תואר ולא הסמכה אקדמית. היא נוצרת במכשיר שלכם, ללא חשבון וללא שליחת נתונים.")}</p>
@@ -1006,6 +1158,12 @@
 
   function lessonPage(w) {
     if (stepInfo(w.id)) return guidedFrame(w.id, L(w, "title"), lessonMedia(w), `<p class="summary">${esc(L(w, "summary"))}</p>${updateNote(w)}${lessonExtras(w)}`);
+    if (w.id==="w8" && lang==="he") return `${crumbs([["#all",t().nav.all]])}
+      <article class="lesson"><h1>${esc(w.title)}</h1>${privacyLab()}
+      ${predictBox(w.id)}${taskBox(w.id)}${doneButton(w.id)}
+      <details><summary>העמקה באישור מוסדי בלבד · הקלטה, חיבורים וחומרים</summary>
+      ${lessonGoals(w)}${updateNote(w)}${academyUnitOverview(w.id)}${lessonMedia(w)}${toolsBlock(w.id)}${lessonExtras(w)}</details>
+      ${nextLessonBlock(w.id)}</article>`;
     const list = listOf(w);
     const sec = sectionOf(w);
     const i = list.indexOf(w);
@@ -1132,7 +1290,9 @@
     const h = decodeURIComponent(location.hash.slice(1));
     const lesson = lessons.find((x) => x.id === h);
     let html, view = h || "home";
-    if (lesson) html = lessonPage(lesson);
+    const block = h.startsWith("lab-") && pathSteps().find(s=>s.source && s.href==="#"+h);
+    if (block) html=blockPage(block);
+    else if (lesson) html = lessonPage(lesson);
     else if (h === "start") html = hasPath() ? pathPage() : onboarding();
     else if (h === "all") html = allPage();
     else if (h === "portfolio") html = portfolioPage();
@@ -1286,7 +1446,7 @@
     if (fin) {
       const ref = fin.dataset.complete;
       // gentle reminder, once, when a practice was skipped
-      if (PR[ref] && !prTouched(PR[ref].id) && !fin.dataset.nudged) {
+      if (lang!=="he" && PR[ref] && !prTouched(PR[ref].id) && !fin.dataset.nudged) {
         fin.dataset.nudged = "1";
         const box = document.createElement("div");
         box.className = "nudge";
@@ -1300,8 +1460,8 @@
       const after = pathUnits();
       const finishedUnit = after.find((u, i) => u.done && !before[i].done);
       const nxt = nextStep();
-      if (!nxt) { flash = t().pathDoneToast; go("#start"); return; }
-      if (finishedUnit) flash = t().unitDoneToast(finishedUnit.n);
+      if (!nxt) { flash = bi("כל צעדי המסלול סומנו לעיון או לדילוג.",t().pathDoneToast); go("#start"); return; }
+      if (finishedUnit) flash = bi("סימוני העיון נשמרו.",t().unitDoneToast(finishedUnit.n));
       go(nxt.href);
       return;
     }

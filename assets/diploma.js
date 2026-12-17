@@ -102,14 +102,14 @@
     return `<section class="dp-cert ${L.c}" dir="${english() ? "ltr" : "rtl"}" lang="${english() ? "en" : "he"}" aria-label="${t("דיפלומה")}, ${t("רמה")} ${t(L.label)}">
  ${bg(k)}<div class="dp-inner">
   <div class="dp-brand">${t("המכללה לבינה מלאכותית בהוראה")}</div>${flourish}
-  <h2 class="dp-title">${STAR}<span>${t("דיפלומה")}</span>${STAR}</h2>
-  <div class="dp-cheer">${t(L.cheer)}</div><div class="dp-grant">${t("מוענקת בזאת ל")}</div>
+  <h2 class="dp-title">${STAR}<span>${english()?t("דיפלומה"):"תעודת למידה עצמית"}</span>${STAR}</h2>
+  <div class="dp-cheer">${t(L.cheer)}</div><div class="dp-grant">${english()?t("מוענקת בזאת ל"):"לפי הצהרה אישית של"}</div>
   <div><div class="dp-name${v ? "" : " dp-empty"}${v.length > 30 ? " dp-xlong" : v.length > 22 ? " dp-long" : ""}">${v || t("שם הלומד/ת")}</div>${flourish}</div>
-  <div class="dp-track">${t(L.line)}${topicLine(topics)}</div>
+  <div class="dp-track">${english()?t(L.line):L.line.split(": ")[1]}${topicLine(topics)}</div>
   <div class="dp-bottom"><div class="dp-side">${d}</div>
    <div class="dp-sealbox">${wax(L, k)}${STARS(L.stars)}<div class="dp-levelname">${t("רמה")}: ${t(L.label)}</div></div>
    <div class="dp-side">${t("ללמוד ללמד עם בינה מלאכותית")}</div></div>
-  <p class="dp-fine">${evidence ? `${english() ? `Based on ${evidence.skillCount} skills with a saved output.` : `על סמך ${evidence.skillCount} כישורים עם תוצר שמור.`}<br>` : ""}${t("דיפלומה פנימית של האתר. ההשלמה מדווחת על ידי הלומד/ת, ואינה מבחן, תואר או הסמכה אקדמית.")}</p>
+  <p class="dp-fine">${english() ? (evidence ? `Based on ${evidence.skillCount} skills with a saved output.<br>` : "") + t("דיפלומה פנימית של האתר. ההשלמה מדווחת על ידי הלומד/ת, ואינה מבחן, תואר או הסמכה אקדמית.") : "הלמידה מדווחת על ידי הלומד/ת בלבד. אין כאן אימות של השלמת המסלול, הערכת מיומנות או הסמכה."}</p>
  </div></section>`;
   }
 
@@ -188,10 +188,10 @@
       count: Math.max(0, Math.floor(Number(readiness?.count) || 0)),
       skillCount: Math.max(0, Math.floor(Number(readiness?.skillCount) || 0))
     };
-    if (!readiness?.eligible || evidence.count < 3) {
+    if (!readiness?.eligible || (english() && evidence.count < 3)) {
       window.alert(english()
         ? `The diploma opens after you have saved outputs in at least three units. Saved so far: ${evidence.count}.`
-        : `הדיפלומה נפתחת אחרי ששמרתם תוצרים בשלוש יחידות לפחות. נשמרו עד עכשיו: ${evidence.count}.`);
+        : `יש לסמן את ההצהרה האישית במסלול.`);
       return;
     }
     const opener = document.activeElement;
@@ -206,7 +206,7 @@
     const connected = !!form && /^https:\/\/docs\.google\.com\/forms\/d\/e\/[^/]+\/formResponse$/.test(form.url || '') && keys.every(k => /^entry\.\d+$/.test(form.fields?.[k] || ''));
     dlg.innerHTML = `<div class="dp-scroll">
       <h2 id="dp-dlg-title">${t("סיכום הלמידה והדיפלומה שלכם")}</h2>
-      <label for="dp-name">${t("השם שיופיע בדיפלומה")}<input id="dp-name" maxlength="40" autocomplete="off"></label>
+      <label for="dp-name">${english() ? t("השם שיופיע בדיפלומה") : "השם שיופיע בתעודה"}<input id="dp-name" maxlength="40" autocomplete="off"></label>
       <p class="dp-meta">${t("הדיפלומה עצמה נוצרת במכשיר שלכם. השם מיועד לדיפלומה בלבד ואינו נשלח. הטקסט אינו נשמר בדפדפן, ויישלח רק לאחר הסכמתכם. סגירת החלון מוחקת את הטקסט, לכן כדאי להעתיק אותו קודם.")}</p>
       <section data-dp-reflection>
         <p role="note">${t("אל תכתבו מידע מזהה על תלמידים או עמיתים.")} ${connected ? t("עידן הדיקן קורא את התשובות לצורך למידה ושיפור. לאחר אישור ושליחה, הטקסט יועבר באמצעות טופס חיצוני ויישמר בגיליון פרטי. לפניות השתמשו בפרטי הקשר באתר.") : t("שמירת הסיכומים אצל המרצה עדיין אינה מחוברת. כרגע שום טקסט לא נשלח. אפשר לכתוב, להעתיק ולהמשיך לדיפלומה.")}</p>
@@ -297,7 +297,14 @@
     draw();
     document.body.append(dlg);
     dlg.showModal();
-    learned.focus();
+    if (english()) learned.focus();
+    else {
+      dlg.querySelector("#dp-dlg-title").textContent="תעודת הלמידה העצמית שלי";
+      dlg.querySelector(".dp-meta").textContent="השם לבחירתכם. התעודה נוצרת במכשיר שלכם ללא שליחה.";
+      showDiploma(true);
+      dlg.querySelector("[data-dp-back]").hidden=true;
+      input.focus();
+    }
   }
 
   window.Diploma = { html, open, levels: Object.keys(LEVELS) };
